@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Campaign Link Studio</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="links.js"></script>
+<script defer src="ui.js"></script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+ <symbol id="chain" viewBox="0 0 24 24"><path d="M9 14.5l6-6m-4-2.5 2-2a5 5 0 0 1 7 7l-2 2m-5 5-2 2a5 5 0 0 1-7-7l2-2"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+</svg>
+<header><div class="wrap">
+ <strong><i><svg><use href="#chain"/></svg></i>Campaign Link Studio</strong>
+ <span class="offline" data-t="offline"></span>
+ <div class="switch"><button id="en" lang="en">EN</button><button id="ru" lang="ru">RU</button></div>
+</div></header>
+<main class="wrap">
+ <section class="line intro">
+  <div><h1 data-t="heading"></h1><p data-t="hint"></p></div>
+  <div class="buttons"><button id="demo" data-t="demo"></button><button class="light" id="clear" data-t="clear"></button></div>
+ </section>
+ <div class="grid">
+  <section class="card targets">
+   <div class="line"><h2><b>1</b><label for="urls" data-t="targets"></label></h2><small id="count"></small></div>
+   <textarea id="urls" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="safe" placeholder="https://example.com/shop&#10;https://example.com/blog#top"></textarea>
+   <small id="safe" data-t="safe"></small>
+  </section>
+  <section class="card">
+   <h2><b>2</b><span data-t="tags"></span></h2>
+   <div id="tags"></div>
+   <label class="replace"><input type="checkbox" id="overwrite"><span data-t="overwrite"></span></label>
+  </section>
+ </div>
+ <section class="card output">
+  <div class="line">
+   <div class="line counters"><h2 data-t="output"></h2><span id="stats" role="status"></span></div>
+   <div class="buttons"><button id="csv"><svg><use href="#download"/></svg>CSV</button><button class="primary" id="all"><svg><use href="#copy"/></svg><span data-t="copyAll"></span></button></div>
+  </div>
+  <div id="results"></div>
+  <div id="fallback" hidden><label for="manual" data-t="manual"></label><textarea readonly id="manual"></textarea></div>
+ </section>
+ <footer><span data-t="footer"></span><strong>API429</strong></footer>
+</main>
+<div id="message" role="status"></div>
+</body></html>
